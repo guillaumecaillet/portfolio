@@ -1,6 +1,6 @@
 # Guillaume Caillet — Portfolio
 
-Personal portfolio of Guillaume Caillet, Senior Product Designer based in Nantes, with 7+ years designing B2B SaaS products and design systems for Industry 4.0.
+Personal portfolio of Guillaume Caillet, Senior Product Designer based in Nantes, with 10+ years designing B2B SaaS products and design systems for Industry 4.0.
 
 **Live:** [guillaumecaillet.fr](https://www.guillaumecaillet.fr)
 

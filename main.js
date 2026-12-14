@@ -194,8 +194,8 @@
 
     // Per-page meta description (used for SEO + social previews).
     const PAGE_META = {
-        'landing':                  'Guillaume Caillet, Senior Product Designer based in Nantes, France. 7+ years designing B2B SaaS products and design systems for Industry 4.0.',
-        'who':                      'Guillaume Caillet, Senior Product Designer based in Nantes. 7+ years across Oplit, PrestaShop, Airbus and SNCF.',
+        'landing':                  'Guillaume Caillet, Senior Product Designer based in Nantes, France. 10+ years designing B2B SaaS products and design systems for Industry 4.0.',
+        'who':                      'Guillaume Caillet, Senior Product Designer based in Nantes. 10+ years across Oplit, PrestaShop, Airbus and SNCF.',
         'projects':                 'Selected case studies, design systems, B2B SaaS, industrial scheduling, and design-ops tooling.',
         'project-ds-skills':        'Opal DS AI Prototyping Skills, two design-system-aware AI skills that let a PM build a client-ready Figma prototype in one morning from a plain-language brief.',
         'project-ds-execution':     'Opal DS Corrective Actions, 44 components rebuilt, 2,634 token bindings applied, +20-30% gain per feature cycle.',
@@ -228,8 +228,8 @@
         'project-store-association':'PrestaShop Association de boutique, étude de cas'
     };
     const PAGE_META_FR = {
-        'landing':                  'Guillaume Caillet, Senior Product Designer à Nantes. 7+ ans de conception de produits SaaS B2B et de design systems pour l\'industrie 4.0.',
-        'who':                      'Guillaume Caillet, Senior Product Designer à Nantes. 7+ ans d\'expérience chez Oplit, PrestaShop, Airbus et SNCF.',
+        'landing':                  'Guillaume Caillet, Senior Product Designer à Nantes. 10+ ans de conception de produits SaaS B2B et de design systems pour l\'industrie 4.0.',
+        'who':                      'Guillaume Caillet, Senior Product Designer à Nantes. 10+ ans d\'expérience chez Oplit, PrestaShop, Airbus et SNCF.',
         'projects':                 'Études de cas : design systems, SaaS B2B, ordonnancement industriel et outillage design-ops.',
         'project-ds-skills':        'Opal DS Skills IA de prototypage : deux skills connectées au design system pour qu\'un PM construise un prototype Figma présentable en une matinée.',
         'project-ds-execution':     'Opal DS Actions correctives : 44 composants reconstruits, 2 634 liaisons de tokens, +20-30 % de gain par cycle de feature.',
@@ -640,7 +640,7 @@
             'landing.meta.loc_k':    'Based in',
             'landing.meta.focus_k':  'Focus',
             'landing.meta.xp_k':     'Experience',
-            'landing.meta.xp_v':     '7+ yrs',
+            'landing.meta.xp_v':     '10+ yrs',
             'landing.meta.status_k': 'Status',
             'landing.meta.status_v': 'Available',
             'landing.sub':      'Guillaume Caillet · Senior Product Designer · Nantes, France',
@@ -1011,7 +1011,7 @@
             'landing.meta.loc_k':    'Basé à',
             'landing.meta.focus_k':  'Focus',
             'landing.meta.xp_k':     'Expérience',
-            'landing.meta.xp_v':     '7+ ans',
+            'landing.meta.xp_v':     '10+ ans',
             'landing.meta.status_k': 'Statut',
             'landing.meta.status_v': 'Disponible',
             'landing.sub':      'Guillaume Caillet · Senior Product Designer · Nantes, France',
