@@ -647,7 +647,7 @@
             'landing.sub_name': 'Guillaume Caillet',
             'landing.sub_role': 'Senior Product Designer',
             'landing.sub_loc':  'Nantes, France',
-            'landing.pitch':    'Over the last 7 years, I\'ve contributed to the design and improvement of B2B SaaS products, alongside teams at <strong>Oplit</strong> (industrial schedulers), <strong>PrestaShop</strong> (300k+ merchants), <strong>Airbus</strong> and <strong>SNCF</strong>. I\'ve led design systems, run audits, and shipped infrastructure that teams build on.<span class="pitch-seek"><span class="pitch-seek-k">What I\'m looking for</span>High-stakes products where design co-pilots strategy.</span>',
+            'landing.pitch':    'Over the last 10 years, I\'ve contributed to the design and improvement of B2B SaaS products, alongside teams at <strong>Oplit</strong> (industrial schedulers), <strong>PrestaShop</strong> (300k+ merchants), <strong>Airbus</strong> and <strong>SNCF</strong>. I\'ve led design systems, run audits, and shipped infrastructure that teams build on.<span class="pitch-seek"><span class="pitch-seek-k">What I\'m looking for</span>High-stakes products where design co-pilots strategy.</span>',
             'landing.discover': 'Discover my work',
             'landing.about':    'About me',
             'landing.email':    'Email me',
@@ -734,7 +734,7 @@
             'process.s3.desc': 'Working alongside engineering: design system, tokens, prototypes that serve as the reference.',
             'process.s4.name': 'Ship',
             'process.s4.desc': 'Deploy, track, iterate on real usage. A feature nobody measures is a feature nobody learns from.',
-            'projects.other.intro': 'Earlier projects: concept work, prototypes and student projects I still find relevant.',
+            'projects.other.intro': 'Earlier projects:<br>concept work, prototypes and student projects I still find relevant.',
             'projects.filter.key':      'Key projects',
             'projects.filter.all':      'All',
             'projects.filter.ds':       'Design Systems',
@@ -749,7 +749,7 @@
             'footer.cta.kicker': 'Interested in my profile? Let\'s connect.',
 
             // Case studies - shared
-            'case.back':             '← Back to projects',
+            'case.back':             'Back to projects',
             'case.top':              '↑ Back to top',
             'case.label':            'Case Study',
             'case.section.situation':'Context',
@@ -1018,7 +1018,7 @@
             'landing.sub_name': 'Guillaume Caillet',
             'landing.sub_role': 'Senior Product Designer',
             'landing.sub_loc':  'Nantes, France',
-            'landing.pitch':    'Sur les 7 dernières années, j\'ai participé à la conception et à l\'amélioration de produits SaaS B2B, aux côtés des équipes de <strong>Oplit</strong> (planification industrielle), <strong>PrestaShop</strong> (300k+ marchands), <strong>Airbus</strong> et <strong>SNCF</strong>. J\'ai piloté des design systems, mené des audits, et livré des chantiers d\'infrastructure sur lesquels les équipes s\'appuient.<span class="pitch-seek"><span class="pitch-seek-k">Ce que je cherche</span>Des produits exigeants où le design co-pilote la stratégie.</span>',
+            'landing.pitch':    'Sur les 10 dernières années, j\'ai participé à la conception et à l\'amélioration de produits SaaS B2B, aux côtés des équipes de <strong>Oplit</strong> (planification industrielle), <strong>PrestaShop</strong> (300k+ marchands), <strong>Airbus</strong> et <strong>SNCF</strong>. J\'ai piloté des design systems, mené des audits, et livré des chantiers d\'infrastructure sur lesquels les équipes s\'appuient.<span class="pitch-seek"><span class="pitch-seek-k">Ce que je cherche</span>Des produits exigeants où le design co-pilote la stratégie.</span>',
             'landing.discover': 'Découvrir mon travail',
             'landing.about':    'À propos de moi',
             'landing.email':    'M\'écrire',
@@ -1105,7 +1105,7 @@
             'process.s3.desc': 'Avec les devs : design system, tokens, prototypes qui font référence.',
             'process.s4.name': 'Ship',
             'process.s4.desc': 'Déployer, tracker, itérer sur les usages réels. Une feature que personne ne mesure n\'apprend rien à personne.',
-            'projects.other.intro': 'Projets antérieurs : concepts, prototypes et travaux étudiants que je trouve toujours pertinents.',
+            'projects.other.intro': 'Projets antérieurs :<br>concepts, prototypes et travaux étudiants que je trouve toujours pertinents.',
             'projects.filter.key':      'Projets clés',
             'projects.filter.all':      'Tous',
             'projects.filter.ds':       'Design Systems',
@@ -1120,7 +1120,7 @@
             'footer.cta.kicker': 'Mon profil vous intéresse ? Connectons-nous.',
 
             // Case studies - shared
-            'case.back':             '← Retour aux projets',
+            'case.back':             'Retour aux projets',
             'case.top':              '↑ Retour en haut',
             'case.label':            'Étude de cas',
             'case.section.situation':'Contexte',
@@ -1456,7 +1456,7 @@
 
     function applyTheme(theme) {
         document.documentElement.dataset.theme = theme;
-        localStorage.setItem('folio-theme', theme);
+        sessionStorage.setItem('folio-theme', theme);
         if (themeMeta) themeMeta.setAttribute('content', theme === 'light' ? '#ffffff' : '#1a1a1a');
     }
 
@@ -1473,16 +1473,16 @@
         });
     }
 
-    // Default theme follows the time of day (see the boot script in the
+    // Default theme follows the time in Nantes (see the boot script in the
     // <head>): light 07h-19h, dark otherwise. Re-check periodically so a tab
     // left open across sunset flips over on its own. An explicit choice via
-    // the toggle is stored and always wins.
+    // the toggle wins for the current visit only.
     function themeForNow() {
-        const h = new Date().getHours();
+        const h = +new Intl.DateTimeFormat('en-GB', { hour: 'numeric', hourCycle: 'h23', timeZone: 'Europe/Paris' }).format(); // heure de Nantes
         return (h >= 7 && h < 19) ? 'light' : 'dark';
     }
     setInterval(() => {
-        if (localStorage.getItem('folio-theme')) return;
+        if (sessionStorage.getItem('folio-theme')) return;
         const next = themeForNow();
         if (document.documentElement.dataset.theme === next) return;
         document.documentElement.dataset.theme = next;

@@ -1626,34 +1626,6 @@ body.loading .nav {
     border-color: var(--folio-color-border-hover);
 }
 
-/* Subtle accent per company — optional */
-.project-company--oplit {
-    color: rgba(99, 132, 255, 0.85);
-    border-color: rgba(99, 132, 255, 0.25);
-}
-.project-card:hover .project-company--oplit {
-    color: #8ea6ff;
-    border-color: rgba(99, 132, 255, 0.45);
-}
-
-.project-company--prestashop {
-    color: rgba(165, 132, 230, 0.8);
-    border-color: rgba(165, 132, 230, 0.22);
-}
-.project-card:hover .project-company--prestashop {
-    color: #c2a8ee;
-    border-color: rgba(165, 132, 230, 0.4);
-}
-
-.project-company--perso {
-    color: var(--folio-color-text-muted);
-    border-color: var(--folio-color-border);
-    border-style: dashed;
-}
-.project-card:hover .project-company--perso {
-    color: var(--folio-color-text);
-    border-color: var(--folio-color-border-hover);
-}
 /* ===================================
    Token Before/After Diff
    =================================== */
@@ -2147,22 +2119,6 @@ html[data-theme="light"] .theme-toggle .icon-sun  { opacity: 1; transform: rotat
 html[data-theme="light"] .theme-toggle .icon-moon { opacity: 0; transform: rotate(90deg) scale(0.6); }
 
 /* --- Light-theme fixes for components tuned on dark --- */
-html[data-theme="light"] .project-company--oplit {
-    color: #2742c7;
-    border-color: rgba(39, 66, 199, 0.35);
-}
-html[data-theme="light"] .project-card:hover .project-company--oplit {
-    color: #1400a0;
-    border-color: rgba(20, 0, 160, 0.5);
-}
-html[data-theme="light"] .project-company--prestashop {
-    color: #6f42c1;
-    border-color: rgba(111, 66, 193, 0.35);
-}
-html[data-theme="light"] .project-card:hover .project-company--prestashop {
-    color: #59359c;
-    border-color: rgba(111, 66, 193, 0.5);
-}
 html[data-theme="light"] .case-section .case-caption {
     color: #8a6d00;
     border-left-color: rgba(138, 109, 0, 0.4);
@@ -2504,15 +2460,13 @@ body::after {
     line-height: 1.6;
     color: var(--folio-color-text-muted);
     max-width: 84ch;
-    margin-top: var(--folio-space-24);
+    margin-top: var(--folio-space-8);
 }
 
 .landing-meta {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: var(--folio-space-16);
-    border-top: 1px solid var(--folio-color-border);
-    border-bottom: 1px solid var(--folio-color-border);
     padding: var(--folio-space-16) 0;
     margin-top: var(--folio-space-40);
 }
@@ -2577,7 +2531,8 @@ body::after {
     .project-info { flex-wrap: wrap; gap: var(--folio-space-8) var(--folio-space-16); }
     .project-name { white-space: normal; width: 100%; }
     .project-company { margin-left: 0; }
-    .project-type { text-align: left; }
+    .project-type { text-align: left; white-space: normal; flex: 0 1 auto; min-width: 0; }
+    .landing-hero > .landing-scroll-cue { display: none; }
 }
 
 /* ===== Projects embedded in the landing ===== */
@@ -2592,7 +2547,8 @@ body::after {
     margin-bottom: var(--folio-space-24);
 }
 
-.landing-title { font-size: var(--folio-text-hero); }
+.landing-title { font-size: var(--folio-text-hero); container-type: inline-size; width: 100%; }
+.landing-title .line { white-space: nowrap; font-size: min(var(--folio-text-hero), 9cqi); }
 
 /* ===== Typography — Folio DS 0.5.0: two voices =====
    Mozilla Headline on everything (h1 at 500, h2/h3, nav, buttons, chips,
@@ -2731,3 +2687,196 @@ p,
 @media (max-width: 640px) {
     .agent-view-hint { display: none; }
 }
+
+/* ===================================
+   Direction pixel (essai local, titres et labels en Redaction 35 (OFL, src/fonts/OFL-redaction.txt))
+   =================================== */
+@font-face { font-family: 'IBM Plex Mono'; font-weight: 400; src: url('/src/fonts/ibm-plex-mono-400.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'IBM Plex Mono'; font-weight: 500; src: url('/src/fonts/ibm-plex-mono-500.woff2') format('woff2'); font-display: swap; }
+.landing-title, .page-title, .case-title, .process-title, .process-step-name,
+.case-diagram text[font-size="30"], .case-diagram text[font-size="24"], .case-diagram text[font-size="22"] {
+    font-family: 'Redaction 35', var(--folio-font-family-display);
+    font-weight: 400;
+    letter-spacing: 0;
+}
+.case-diagram svg rect { shape-rendering: crispEdges; }
+.case-diagram .dg-line, .case-diagram .dg-accent-line { stroke-width: 4; stroke-dasharray: 4 4; shape-rendering: crispEdges; }
+.proto-workflow-icon svg { display: block; margin: 0 auto; }
+.hero-crane { image-rendering: pixelated; width: 100%; max-width: 12rem; height: auto; margin-bottom: var(--folio-space-24); }
+@media (min-width: 900px) {
+    .landing-hero { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--folio-space-32); align-content: center; }
+    .landing-hero > * { grid-column: 1; }
+    .landing-hero { grid-template-rows: 1fr auto auto auto 1fr; }
+    .landing-hero > .landing-title { grid-row: 2; }
+    .landing-hero > .landing-tagline { grid-row: 3; }
+    .landing-hero > .landing-meta { grid-row: 4; }
+    .landing-hero > .hero-crane { grid-column: 2; grid-row: 1 / -1; align-self: center; justify-self: end; max-width: 20rem; margin: 0; }
+    .landing-hero > .landing-scroll-cue { grid-column: 1 / -1; }
+}
+.footer-credit { font-size: var(--folio-text-small); color: var(--folio-color-text-muted); margin-top: var(--folio-space-24); text-align: center; }
+
+/* --- Boutons et tags --- */
+:root {
+    --btn-bg: #26272b; --btn-fg: #f4f4f2; --btn-line: #3b3c42;
+    --tag-bg: rgba(156, 180, 192, 0.14); --tag-fg: #c5d0dc; --tag-line: rgba(207, 209, 211, 0.3);
+}
+html[data-theme="light"] {
+    --btn-bg: #ffffff; --btn-fg: #1f1f29; --btn-line: #cfd1d3;
+    --tag-fg: #374151; --tag-line: #cfd1d3;
+}
+.landing-link-card, .who-link-card, .footer-cta-mail, .case-back {
+    clip-path: none;
+    height: 36px;
+    padding-inline: 16px;
+    gap: 8px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    transition: opacity 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+/* CTA : au survol l'icône de gauche part à gauche et la flèche arrive à droite (mouvement de rollups.com) */
+.landing-link-card, .who-link-card, .footer-cta-mail {
+    color: var(--btn-fg);
+    background: var(--btn-bg);
+    border: 1px solid var(--btn-line);
+    border-radius: 4px;
+    padding: 0 30px 0 16px;
+    transition: border-radius 0.3s cubic-bezier(0.4, 0, 0.2, 1), scale 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.landing-link-card:hover, .who-link-card:hover, .footer-cta-mail:hover {
+    background: var(--btn-bg); border-color: var(--btn-line); transform: none; border-radius: 3px;
+}
+.landing-link-card:active, .who-link-card:active, .footer-cta-mail:active { scale: 0.96; }
+.landing-link-card-label { color: inherit; font-size: inherit; }
+:is(.landing-link-card, .who-link-card, .footer-cta-mail) > :is(svg, span:not(.pxfx)) {
+    translate: 7px 0;
+    transition: translate 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+:is(.landing-link-card, .who-link-card, .footer-cta-mail):is(:hover, :focus-visible) > svg { translate: -10px 0; opacity: 0; }
+:is(.landing-link-card, .who-link-card, .footer-cta-mail):is(:hover, :focus-visible) > span:not(.pxfx) { translate: -22px 0; }
+:is(.landing-link-card, .who-link-card, .footer-cta-mail)::after {
+    content: ''; position: absolute; right: 12px; top: 50%; translate: -8px -50%;
+    width: 12px; height: 11px; background: currentColor; opacity: 0;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 11' fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 5.65H1M7.26 1.86l3.79 3.79-3.79 3.79'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 11' fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 5.65H1M7.26 1.86l3.79 3.79-3.79 3.79'/%3E%3C/svg%3E") center / contain no-repeat;
+    transition: translate 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+:is(.landing-link-card, .who-link-card, .footer-cta-mail):is(:hover, :focus-visible)::after { translate: 0 -50%; opacity: 1; }
+.case-back { backdrop-filter: blur(9px); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15); }
+.landing-link-card .pxfx, .who-link-card .pxfx, .footer-cta-mail .pxfx, .case-back .pxfx { display: none; }
+.landing-link-card:focus-visible, .who-link-card:focus-visible, .footer-cta-mail:focus-visible, .case-back:focus-visible {
+    outline: 2px solid var(--folio-color-cta);
+    outline-offset: 2px;
+}
+
+.case-tag, .filter-chip, .filter-chip--key, .project-key-badge, .process-step-n {
+    font-family: 'Redaction 35', var(--folio-font-family-display);
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    text-transform: none;
+    border-radius: 27px;
+    box-shadow: 0 2px 4px rgba(80, 115, 138, 0.24);
+}
+.case-tag, .filter-chip, .process-step-n {
+    color: var(--tag-fg);
+    background: var(--tag-bg);
+    border: 1px solid var(--tag-line);
+    backdrop-filter: blur(4px);
+}
+.case-tag { height: 29px; padding-inline: 12px; }
+.process-step-n { padding: 3px 12px; }
+.filter-chip.active { color: var(--folio-color-bg); background: var(--folio-color-text); border-color: var(--folio-color-text); }
+.filter-chip--key.active { color: #1b1c1e; background: var(--folio-color-key); border-color: var(--folio-color-key); }
+
+.theme-toggle, .lang-btn, .burger-btn { border-radius: 8px; }
+.project-company { font-family: 'Redaction 35', var(--folio-font-family-display); font-size: 14px; font-weight: 400; letter-spacing: 0; text-transform: none; border-radius: 27px; padding-inline: 12px; background: var(--tag-bg); }
+
+/* Badge "Key" : clé jaune en pixel (le mot reste lu par les lecteurs d'écran) */
+.project-key-badge { color: var(--folio-color-key); font-size: 0; border: 0; background: none; box-shadow: none; padding: 0; }
+.filter-chip .filter-chip-glyph { font-size: 0; transform: none; }
+.project-key-badge::before, .filter-chip-glyph::before { content: ''; display: block; width: 20px; height: 10px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 5' shape-rendering='crispEdges'%3E%3Cpath d='M1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM0 1h1v1h-1zM4 1h1v1h-1zM0 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM0 3h1v1h-1zM4 3h1v1h-1zM7 3h1v1h-1zM9 3h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 5' shape-rendering='crispEdges'%3E%3Cpath d='M1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM0 1h1v1h-1zM4 1h1v1h-1zM0 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM0 3h1v1h-1zM4 3h1v1h-1zM7 3h1v1h-1zM9 3h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1z'/%3E%3C/svg%3E") center / contain no-repeat; }
+
+/* Tags entreprise : pilule neutre, la marque tient dans un point */
+.project-company { gap: 8px; height: 29px; color: var(--tag-fg); border: 1px solid var(--tag-line); box-shadow: 0 2px 4px rgba(80, 115, 138, 0.24); }
+.project-company::before { content: ''; width: 6px; height: 6px; background: var(--folio-color-text-muted); }
+.project-company--oplit::before { background: #4f6bed; }
+.project-company--prestashop::before { background: #df0067; }
+
+/* Labels : plus de capitales espacées ; Mondwest, en pilule quand ils sont encadrés */
+.who-label, .who-section-title, .case-section-title, .project-year-label, .landing-meta-k, .project-type,
+.project-other-type, .project-index, .proto-token-label, .case-diagram figcaption, .landing-scroll-cue {
+    font-family: 'Redaction 35', var(--folio-font-family-display);
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+}
+.who-label, .project-year-label, .landing-meta-k, .project-type, .project-other-type,
+.project-index, .proto-token-label, .case-diagram figcaption, .landing-scroll-cue { font-size: 14px; }
+.who-section-title, .case-section-title { font-size: 20px; }
+.who-label {
+    display: inline-flex; align-items: center; height: 29px; padding: 0 12px;
+    color: var(--tag-fg); background: var(--tag-bg); border: 1px solid var(--tag-line);
+    border-radius: 27px; box-shadow: 0 2px 4px rgba(80, 115, 138, 0.24);
+}
+
+/* Les tags informatifs ne doivent pas ressembler à des boutons : à plat, sans bord ni ombre.
+   La pilule en relief reste réservée aux filtres, cliquables. */
+.who-label, .case-tag, .process-step-n {
+    height: auto; padding: 2px 8px; border: 0; border-radius: 4px; box-shadow: none; backdrop-filter: none;
+}
+.project-company, .project-card:hover .project-company {
+    height: auto; padding: 0; border: 0; border-radius: 0; box-shadow: none; background: none;
+}
+
+@font-face { font-family: 'Redaction 35'; src: url('/src/fonts/redaction-35-400.woff2') format('woff2'); font-display: swap; }
+/* Texte courant : IBM Plex Mono remplace Faculty Glyphic */
+:root { --folio-font-family-body: 'IBM Plex Mono', ui-monospace, monospace; }
+
+/* Projets antérieurs : même largeur que les lignes de projets, sans cadre */
+.project-other-list { border: 0; background: none; padding-inline: 0; }
+
+/* Boutons thème et agent groupés : 8px au lieu des 24px de .nav-right */
+.nav-right .agent-toggle { margin-left: calc(var(--folio-space-8) - var(--folio-space-24)); }
+
+/* Études de cas en pleine largeur : le texte garde une longueur de ligne lisible (blocs et images, eux, s’élargissent) */
+.case-study :is(p, li) { max-width: 75ch; }
+
+/* Lisibilité (WCAG 1.4.8) : 75 caractères par ligne au plus, ferré à gauche, interligne 1,6 */
+.case-study :is(p, li), .who :is(p, li), .project-other-intro, .case-image figcaption {
+    max-width: 75ch;
+    text-align: left;
+    line-height: 1.6;
+}
+.case-study p + p, .who p + p { margin-top: 2.4em; }
+.case-study .case-section p { margin-bottom: 0; }
+/* polices proportionnelles : un « 0 » est plus large que la moyenne, d’où une limite en ch plus basse */
+.page figcaption, .case-diagram figcaption { max-width: 50ch; text-align: left; line-height: 1.6; }
+.process-intro { max-width: 75ch; line-height: 1.6; }
+
+/* « Retour aux projets » : même bouton que les CTA de l'accueil (la flèche est déjà à gauche dans le libellé) */
+.case-back {
+    color: var(--btn-fg); background: var(--btn-bg); border: 1px solid var(--btn-line); border-radius: 4px;
+    height: 36px; padding: 0 16px; margin-left: 0; box-shadow: none; backdrop-filter: none;
+    transition: border-radius 0.3s cubic-bezier(0.4, 0, 0.2, 1), scale 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.case-back:hover { color: var(--btn-fg); background: var(--btn-bg); border-color: var(--btn-line); border-radius: 3px; transform: none; }
+.case-back:active { scale: 0.96; }
+/* pas de flèche au repos ; au survol elle entre par la gauche et pousse le libellé */
+.case-back { gap: 0; }
+.case-back::before {
+    content: ''; width: 0; height: 11px; flex: none; opacity: 0; translate: -8px 0; background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 11' fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 5.65h10M4.74 1.86L.95 5.65l3.79 3.79'/%3E%3C/svg%3E") left center / 12px 11px no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 11' fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 5.65h10M4.74 1.86L.95 5.65l3.79 3.79'/%3E%3C/svg%3E") left center / 12px 11px no-repeat;
+    transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), margin 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+        opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1), translate 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.case-back:is(:hover, :focus-visible)::before { width: 12px; margin-right: 8px; opacity: 1; translate: 0 0; }
+
+/* Premier projet visible (quel que soit le filtre) : pas de trait au-dessus */
+.projects-list > .project-card:not(.is-filtered-out):not(.project-card:not(.is-filtered-out) ~ .project-card) .project-card-inner { border-top: 0; }
+
+/* la 2e ligne fait 76 caractères : 80ch (plafond WCAG) pour qu’elle tienne d’un seul tenant */
+.project-other-intro { max-width: 80ch; }
+
+.who-section-title { border-bottom: 0; }
+@media (max-width: 360px) { .footer-cta-actions { min-width: 0; max-width: 100%; } .footer-cta-mail { overflow-wrap: anywhere; min-width: 0; } }
