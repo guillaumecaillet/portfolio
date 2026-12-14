@@ -45,3 +45,14 @@
   addEventListener('resize', update);
   update();
 })();
+
+// Header : toute la largeur en haut de page, il se recentre au rythme du défilement.
+(() => {
+  const nav = document.querySelector('.nav');
+  const update = () => nav.style.setProperty('--nav-p', Math.min(1, (document.querySelector('.page--active')?.scrollTop || 0) / (innerHeight * .5)));
+  addEventListener('scroll', update, { passive: true, capture: true });
+  // changement de page : pas forcément d'événement scroll
+  const pages = new MutationObserver(update);
+  document.querySelectorAll('.page').forEach(p => pages.observe(p, { attributes: true, attributeFilter: ['class'] }));
+  update();
+})();

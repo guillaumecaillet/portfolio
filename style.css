@@ -115,18 +115,6 @@ body.loading .nav {
     .boot-loader { transition: none; }
 }
 
-.nav::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    bottom: -24px;
-    z-index: -1;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    mask-image: linear-gradient(to bottom, black 0%, black 50%, transparent 100%);
-    -webkit-mask-image: linear-gradient(to bottom, black 0%, black 50%, transparent 100%);
-}
-
 .nav-logo {
     display: flex;
     align-items: center;
@@ -2880,3 +2868,27 @@ html[data-theme="light"] {
 
 .who-section-title { border-bottom: 0; }
 @media (max-width: 360px) { .footer-cta-actions { min-width: 0; max-width: 100%; } .footer-cta-mail { overflow-wrap: anywhere; min-width: 0; } }
+
+/* --- Header : groupe centré + flou progressif, sans bord --- */
+.nav { gap: var(--folio-space-32); padding-block: var(--folio-space-16); }
+/* au défilement : logo et navigation se rejoignent au centre, au rythme du scroll
+   (--nav-p de 0 à 1 ; 310px = largeur du groupe) */
+@media (min-width: 769px) { .nav { padding-inline: calc(var(--folio-space-48) + var(--nav-p, 0) * ((100% - 310px) / 2 - var(--folio-space-48))); } }
+.nav-logo-mark { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: var(--tag-bg); font-size: var(--folio-text-small); }
+/* 5 couches de flou de plus en plus fortes vers le haut, chacune fondue : aucune limite visible */
+.nav-blur { position: absolute; inset: 0 0 auto; height: 136px; z-index: -1; pointer-events: none; }
+.nav-blur i, .nav-blur::after { position: absolute; inset: 0; content: ''; }
+.nav-blur i { -webkit-backdrop-filter: blur(var(--b)); backdrop-filter: blur(var(--b));
+    -webkit-mask-image: linear-gradient(to bottom, #000 var(--s), transparent var(--e)); mask-image: linear-gradient(to bottom, #000 var(--s), transparent var(--e)); }
+.nav-blur i:nth-child(1) { --b: 1px; --s: 40%; --e: 100%; }
+.nav-blur i:nth-child(2) { --b: 2px; --s: 30%; --e: 80%; }
+.nav-blur i:nth-child(3) { --b: 4px; --s: 20%; --e: 65%; }
+.nav-blur i:nth-child(4) { --b: 8px; --s: 10%; --e: 50%; }
+.nav-blur i:nth-child(5) { --b: 16px; --s: 0%; --e: 38%; }
+.nav-blur::after { background: linear-gradient(to bottom,
+    color-mix(in srgb, var(--folio-color-bg) 85%, transparent) 0,
+    color-mix(in srgb, var(--folio-color-bg) 60%, transparent) 40%,
+    color-mix(in srgb, var(--folio-color-bg) 25%, transparent) 70%,
+    transparent 100%); }
+@media (max-width: 768px) { .nav { padding-inline: var(--folio-space-24); } }
+.nav-logo, .nav-right { flex-shrink: 0; } .nav-link { white-space: nowrap; }
