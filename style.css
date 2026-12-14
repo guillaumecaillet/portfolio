@@ -2891,4 +2891,10 @@ html[data-theme="light"] {
     transparent 100%); }
 @media (max-width: 768px) { .nav { padding-inline: var(--folio-space-24); } }
 .nav-logo, .nav-right { flex-shrink: 0; } .nav-link { white-space: nowrap; }
-.nav-logo-mark { display: grid; place-items: center; width: 32px; height: 32px; padding-top: 1px; box-sizing: border-box; border-radius: 50%; background: #1400a0; color: #fff; font-family: 'Redaction 35', var(--folio-font-family-display); font-weight: 400; font-size: 13px; line-height: 1; letter-spacing: 0; }
+.nav-logo-mark { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: var(--tag-bg); font-size: var(--folio-text-small); }
+/* Retour en haut : même bouton que le retour aux projets, flèche vers le haut qui arrive par le bas */
+.case-back.case-top::before {
+    height: 12px; translate: 0 8px;
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 12' fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 11V1M1.7 4.8L5.5 1l3.8 3.8'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 12' fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 11V1M1.7 4.8L5.5 1l3.8 3.8'/%3E%3C/svg%3E");
+}
+.case-back.case-top:is(:hover, :focus-visible)::before { translate: 0 0; }

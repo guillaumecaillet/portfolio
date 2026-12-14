@@ -119,7 +119,7 @@
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'case-back case-top';
-        btn.innerHTML = '<span data-i18n="case.top">↑ Back to top</span>';
+        btn.innerHTML = '<span data-i18n="case.top">Back to top</span>';
         btn.addEventListener('click', () => {
             const page = cs.closest('.page');
             page.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
@@ -750,7 +750,7 @@
 
             // Case studies - shared
             'case.back':             'Back to projects',
-            'case.top':              '↑ Back to top',
+            'case.top':              'Back to top',
             'case.label':            'Case Study',
             'case.section.situation':'Context',
             'case.section.tasks':    'Approach',
@@ -1121,7 +1121,7 @@
 
             // Case studies - shared
             'case.back':             'Retour aux projets',
-            'case.top':              '↑ Retour en haut',
+            'case.top':              'Retour en haut',
             'case.label':            'Étude de cas',
             'case.section.situation':'Contexte',
             'case.section.tasks':    'Approche',
