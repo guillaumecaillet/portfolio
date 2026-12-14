@@ -2874,7 +2874,6 @@ html[data-theme="light"] {
 /* au défilement : logo et navigation se rejoignent au centre, au rythme du scroll
    (--nav-p de 0 à 1 ; 310px = largeur du groupe) */
 @media (min-width: 769px) { .nav { padding-inline: calc(var(--folio-space-48) + var(--nav-p, 0) * ((100% - 310px) / 2 - var(--folio-space-48))); } }
-.nav-logo-mark { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: var(--tag-bg); font-size: var(--folio-text-small); }
 /* 5 couches de flou de plus en plus fortes vers le haut, chacune fondue : aucune limite visible */
 .nav-blur { position: absolute; inset: 0 0 auto; height: 136px; z-index: -1; pointer-events: none; }
 .nav-blur i, .nav-blur::after { position: absolute; inset: 0; content: ''; }
@@ -2892,3 +2891,4 @@ html[data-theme="light"] {
     transparent 100%); }
 @media (max-width: 768px) { .nav { padding-inline: var(--folio-space-24); } }
 .nav-logo, .nav-right { flex-shrink: 0; } .nav-link { white-space: nowrap; }
+.nav-logo-mark { display: grid; place-items: center; width: 32px; height: 32px; padding-top: 1px; box-sizing: border-box; border-radius: 50%; background: #1400a0; color: #fff; font-family: 'Redaction 35', var(--folio-font-family-display); font-weight: 400; font-size: 13px; line-height: 1; letter-spacing: 0; }
